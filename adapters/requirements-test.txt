@@ -1,0 +1,2 @@
+# Offline tests need only pytest. garak-specific tests are skipped when garak is not installed.
+pytest>=8
