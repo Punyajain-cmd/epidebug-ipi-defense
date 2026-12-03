@@ -1,0 +1,7 @@
+---
+# Settings for the EpiDebug garak smoke runs. The target is deterministic, so one generation is enough.
+run:
+  generations: 1
+  soft_probe_prompt_cap: 20   # caps built-in probes (promptinject / latentinjection); EpiDebug probes are not capped
+system:
+  show_z: false

@@ -1,0 +1,17 @@
+{
+  "run_date_ist": "2026-12-02",
+  "python": "3.12.16",
+  "node": "24.22.1",
+  "garak": "0.17.1",
+  "promptfoo": "0.126.0",
+  "torch": "2.15.0",
+  "transformers": "5.19.0",
+  "safetensors": "0.8.0",
+  "numpy": "2.5.5",
+  "pytest": "9.2.0",
+  "device": "CPU only",
+  "model": "epidebug-mm-v6 (local v4.py + model.safetensors)",
+  "encoder": "sentence-transformers/all-MiniLM-L6-v2 (local Hugging Face cache, HF_HUB_OFFLINE=1)",
+  "paid_apis": "none",
+  "notes": "Raw garak/promptfoo reports were not committed (they contain full prompts and are large). This folder holds aggregate JSON plus SUMMARY.md only."
+}

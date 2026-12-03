@@ -1,0 +1,9 @@
+{
+  "name": "epidebug-ipi-defense-promptfoo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "promptfoo harness for the EpiDebug IPI defense adapters",
+  "dependencies": {
+    "promptfoo": "0.126.0"
+  }
+}

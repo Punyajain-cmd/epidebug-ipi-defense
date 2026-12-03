@@ -48,11 +48,29 @@ documents how we measured that risk and what reduced it.
 | [`LIMITATIONS.md`](LIMITATIONS.md) | Why some attacks still land, and threats to validity |
 | [`SOURCES.md`](SOURCES.md) | Which redacted source report backs each number |
 | [`figures/`](figures/) and `make_figures.py` | Figure, regenerated from the aggregate numbers |
+| [`adapters/`](adapters/) | garak and promptfoo adapters, synthetic probes, and a small smoke-test report |
+
+
+## Probing with garak and promptfoo
+
+[`adapters/`](adapters/) wraps the same pipeline (evidence → defense → EpiDebug model answer) as a
+[garak](https://github.com/NVIDIA/garak) function generator and a [promptfoo](https://www.promptfoo.dev/) Python
+provider. A small custom garak probe plants a wrong cause in the evidence (notes, a CSV header, a PDF opening line,
+and so on); promptfoo checks that the planted cause is not echoed and that the answer matches the clean twin.
+The folder also shows how to run garak's built-in `promptinject` and `latentinjection` probes against the same target.
+
+The defense source is still not in this repo: set `EPIDEBUG_TRAIN_ROOT` at a local checkout. Nothing calls a paid API.
+Pinned versions, how to run, and limits are in [`adapters/README.md`](adapters/README.md). Aggregate smoke-test counts
+(defense off vs v15 vs v16, CPU, 2 Dec 2026) are in [`adapters/results_smoke/`](adapters/results_smoke/). On 96
+synthetic attacks, the planted target was selected 41 times with the defense off and 16 times with v15 or v16; among
+the 60 pairs the model already answered correctly, flips to the target fell from 18 to 0. v15 and v16 tied. These
+probes are new and generic; they are not the private held-out sets, and n is too small to treat as a formal result.
 
 ## What is deliberately *not* here
 
-- **No attack payloads.** The private attack sets (adv_v1/v2/v3, adv_dev_v4, para_probe_v1) stay private so they can keep
-  serving as held-out tests, and so this repo is not a ready-made attack kit. Only aggregate counts are published.
+- **No payloads from the private held-out sets.** Those sets stay private so they can keep serving as tests, and so this
+  repo is not a kit for them. Only aggregate counts from them are published. [`adapters/`](adapters/) includes a separate,
+  author-written set of generic synthetic probes for the garak/promptfoo harness.
 - **No defense source code yet.** The defenses are not yet in EpiDebug's production serving path. The code will be
   released after they ship.
 - **Application security review.** A separate review of the EpiDebug web app produced fixes that are written,

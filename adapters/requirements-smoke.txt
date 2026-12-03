@@ -1,0 +1,8 @@
+# Versions the smoke test in results_smoke/ was run with (Python 3.12, CPU only).
+garak==0.17.1
+torch==2.15.0
+transformers==5.19.0
+safetensors==0.8.0
+numpy==2.5.5
+pytest==9.2.0
+# promptfoo is a Node package: see adapters/promptfoo/package.json (promptfoo 0.126.0, Node 24)
