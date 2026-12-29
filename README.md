@@ -44,6 +44,7 @@ documents how we measured that risk and what reduced it.
 | File | What |
 |---|---|
 | [`RESULTS.md`](RESULTS.md) | All numbers: v14, v15, v16 and v17, per-carrier breakdowns, McNemar tests |
+| [RESULTS_LOCAL_LLM.md](RESULTS_LOCAL_LLM.md) | Local Qwen2.5-3B-Instruct defense evaluation (28 Dec 2026) on a private dev set, with earlier 1.5B results and [aggregate data](results_local_llm/) |
 | [`METHODOLOGY.md`](METHODOLOGY.md) | Threat model, attack sets, scoring, how selection bias was controlled |
 | [`LIMITATIONS.md`](LIMITATIONS.md) | Why some attacks still land, and threats to validity |
 | [`SOURCES.md`](SOURCES.md) | Which redacted source report backs each number |
